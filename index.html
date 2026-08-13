@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#f2f2f7" id="meta-theme-color">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ATA LUCK">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <!-- FAVICON & APPLICATION LOGO ICONS -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="manifest" href="manifest.json">
+
+    <title>ATA LUCK </title>
+    <style>
+        :root {
+            --bg-primary: #f2f2f7;
+            --bg-card-light: #e2e2e8;
+            --bg-glass-card: rgba(226, 226, 233, 0.85);
+            --bg-glass-button: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(235, 235, 242, 0.65) 100%);
+            --glass-border-light: rgba(255, 255, 255, 0.75);
+            --glass-border-subtle: rgba(0, 0, 0, 0.06);
+            --text-primary: #1c1c1e;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #8e8e93;
+            --accent-color: #007aff;
+            --accent-gradient: linear-gradient(135deg, rgba(0, 122, 255, 0.95) 0%, rgba(0, 81, 168, 0.95) 100%);
+            --danger-color: #ff3b30;
+            --danger-light: rgba(255, 59, 48, 0.12);
+            --card-radius: 28px;
+            --btn-radius: 16px;
+            --shadow-liquid: 0 16px 40px rgba(0, 0, 0, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+            --segmented-bg: rgba(215, 215, 224, 0.75);
+            --segmented-thumb: linear-gradient(180deg, #ffffff 0%, #f4f4f8 100%);
+            --canvas-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #000000;
+            --bg-card-light: #1c1c1e;
+            --bg-glass-card: rgba(28, 28, 30, 0.85);
+            --bg-glass-button: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+            --glass-border-light: rgba(255, 255, 255, 0.18);
+            --glass-border-subtle: rgba(255, 255, 255, 0.08);
+            --text-primary: #f2f2f7;
+            --text-secondary: #a1a1a6;
+            --text-tertiary: #6e6e73;
+            --accent-color: #0a84ff;
+            --accent-gradient: linear-gradient(135deg, rgba(10, 132, 255, 0.95) 0%, rgba(0, 85, 179, 0.95) 100%);
+            --danger-light: rgba(255, 69, 58, 0.22);
+            --shadow-liquid: 0 20px 48px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --segmented-bg: rgba(28, 28, 32, 0.85);
+            --segmented-thumb: linear-gradient(180deg, #2c2c2e 0%, #222224 100%);
+            --canvas-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            padding-bottom: env(safe-area-inset-bottom, 12px);
+        }
+
+        /* CONTAINER - NO SCROLL FULLSCREEN */
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            height: 100%;
+            height: 100dvh;
+            margin: 0 auto;
+            padding: 10px 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .app-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .header-top-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .app-title-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .header-logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            object-fit: cover;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .header-logo-badge:hover {
+            transform: scale(1.08);
+        }
+
+        .app-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .app-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* LIQUID GLASS UTILITY BUTTONS */
+        .icon-btn {
+            background: var(--bg-glass-button);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid var(--glass-border-light);
+            color: var(--text-primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.08);
+            border-color: var(--accent-color);
+            box-shadow: 0 6px 16px rgba(0, 122, 255, 0.25);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.94);
+        }
+
+        .icon-btn svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* LIQUID GLASS SEGMENTED CONTROL */
+        .segmented-control-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .segmented-control {
+            position: relative;
+            display: inline-flex;
+            background: var(--segmented-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            padding: 3px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 360px;
+            border: 1px solid var(--glass-border-light);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .segmented-slider {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            background: var(--segmented-thumb);
+            border-radius: 13px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 0.5px solid rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+            z-index: 1;
+        }
+
+        .segmented-control[data-selected="wheel"] .segmented-slider {
+            transform: translateX(100%);
+        }
+
+        .segmented-btn {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+            background: none;
+            border: none;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s ease;
+            text-align: center;
+            border-radius: 13px;
+            outline: none;
+        }
+
+        .segmented-btn.active {
+            color: var(--text-primary);
+        }
+
+        /* MAIN CENTERED LIQUID GLASS GAME CARD */
+        .main-layout {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .game-card {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-glass-card);
+            backdrop-filter: blur(32px) saturate(190%);
+            -webkit-backdrop-filter: blur(32px) saturate(190%);
+            border: 1px solid var(--glass-border-light);
+            border-radius: var(--card-radius);
+            padding: 14px 16px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-liquid);
+            position: relative;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: min(430px, calc(100vh - 290px));
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+        }
+
+        canvas#wheelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: var(--canvas-shadow);
+            transform-origin: center center;
+            will-change: transform;
+        }
+
+        /* WHEEL POINTER */
+        .wheel-pointer {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 32px;
+            height: 38px;
+            z-index: 10;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+            pointer-events: none;
+            transition: transform 0.1s ease;
+        }
+
+        .wheel-pointer svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .wheel-pointer.ticking {
+            transform: translateX(-50%) scale(1.15) rotate(-5deg);
+        }
+
+        /* FIXED BOTTLE OVERLAY IN BOTTLE MODE */
+        .fixed-bottle-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 46px;
+            height: 170px;
+            z-index: 15;
+            pointer-events: none;
+            display: none;
+        }
+
+        /* ACTION BUTTONS BELOW WHEEL */
+        .action-buttons-group {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+
+        /* LIQUID GLASS SPIN BUTTON */
+        .spin-btn {
+            width: 100%;
+            height: 50px;
+            background: var(--accent-gradient);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 1.08rem;
+            font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: var(--btn-radius);
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            outline: none;
+        }
+
+        .spin-btn:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 122, 255, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+        }
+
+        .spin-btn:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .spin-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        /* LIQUID GLASS SECONDARY BUTTONS */
+        .secondary-action-btn {
+            flex: 1;
+            height: 42px;
+            background: var(--bg-glass-button);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border: 1px solid var(--glass-border-light);
+            border-radius: var(--btn-radius);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .secondary-action-btn:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .secondary-action-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* LIQUID GLASS RESULT & PLAYER EDIT MODALS */
+        .result-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .result-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .result-card {
+            background: var(--bg-glass-card);
+            backdrop-filter: blur(36px) saturate(200%);
+            -webkit-backdrop-filter: blur(36px) saturate(200%);
+            border: 1px solid var(--glass-border-light);
+            border-radius: 28px;
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow-liquid);
+            transform: scale(0.92);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .result-modal-overlay.active .result-card {
+            transform: scale(1);
+        }
+
+        .result-tag {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-color);
+        }
+
+        .result-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .result-bottle-pair {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .bottle-end-name {
+            background: var(--bg-glass-button);
+            border: 1px solid var(--glass-border-light);
+            padding: 10px 16px;
+            border-radius: 14px;
+            flex: 1;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .bottle-arrow {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        textarea.name-textarea-modal {
+            width: 100%;
+            height: 160px;
+            background: var(--bg-glass-button);
+            border: 1px solid var(--glass-border-light);
+            border-radius: 16px;
+            padding: 14px;
+            font-family: var(--font-family);
+            font-size: 1rem;
+            color: var(--text-primary);
+            resize: vertical;
+            outline: none;
+            line-height: 1.5;
+            transition: border-color 0.2s ease;
+        }
+
+        textarea.name-textarea-modal:focus {
+            border-color: var(--accent-color);
+        }
+
+        .close-modal-btn {
+            background: var(--bg-glass-button);
+            border: 1px solid var(--glass-border-light);
+            color: var(--text-primary);
+            padding: 12px 28px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .close-modal-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .secondary-btn {
+            background: var(--bg-glass-button);
+            color: var(--text-primary);
+            border: 1px solid var(--glass-border-light);
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .danger-btn {
+            color: var(--danger-color);
+            background-color: var(--danger-light);
+            border-color: rgba(255, 59, 48, 0.3);
+        }
+
+        /* CONFETTI CANVAS */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 101;
+        }
+
+        /* TOAST BANNER */
+        .toast-banner {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border-light);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-liquid);
+            z-index: 90;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .toast-banner.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="srAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-top-bar">
+                <button id="soundToggleBtn" class="icon-btn" aria-label="Ses Değiştir" title="Sesi Kapat">
+                    <svg id="soundIcon" viewBox="0 0 24 24">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                </button>
+
+                <div class="app-title-group">
+                    <img src="logo.png" alt="ATA LUCK Logo" class="header-logo-badge">
+                    <h1 class="app-title">ATA LUCK</h1>
+                    <p class="app-subtitle"></p>
+                </div>
+
+                <button id="themeToggleBtn" class="icon-btn" aria-label="Tema Değiştir" title="Açık/Koyu Mod">
+                    <svg id="themeIcon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- SEGMENTED CONTROL -->
+            <div class="segmented-control-wrapper">
+                <div class="segmented-control" id="segmentedControl" data-selected="bottle" role="tablist"
+                    aria-label="Oyun Modu Seçici">
+                    <div class="segmented-slider" id="segmentedSlider"></div>
+                    <button class="segmented-btn" id="modeBottleBtn" role="tab" aria-selected="false">
+                        Şişe Çevirmece
+                    </button>
+                    <button class="segmented-btn active" id="modeWheelBtn" role="tab" aria-selected="true">
+                        Şans Çarkı
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CENTERED GAME AREA -->
+        <main class="main-layout">
+            <section class="game-card" id="gameCard" aria-label="Ana Oyun Alanı">
+
+                <div class="wheel-wrapper">
+                    <!-- FIXED POINTER FOR WHEEL MODE -->
+                    <div class="wheel-pointer" id="wheelPointer" aria-hidden="true">
+                        <svg viewBox="0 0 32 38">
+                            <path d="M16 38 L32 6 C32 2.6 29.4 0 26 0 L6 0 C2.6 0 0 2.6 0 6 Z" fill="#007aff" />
+                            <path d="M16 32 L26 6 L6 6 Z" fill="#ffffff" opacity="0.9" />
+                        </svg>
+                    </div>
+
+                    <!-- FIXED BOTTLE OVERLAY FOR BOTTLE MODE -->
+                    <div class="fixed-bottle-overlay" id="fixedBottleOverlay" aria-hidden="true">
+                        <svg viewBox="0 0 44 160" style="width:100%; height:100%;">
+                            <ellipse cx="22" cy="145" rx="16" ry="6" fill="rgba(0,0,0,0.25)" />
+                            <path
+                                d="M 6 120 C 6 142 38 142 38 120 L 38 60 C 38 45 28 35 28 20 L 28 6 C 28 4 16 4 16 6 L 16 20 C 16 35 6 45 6 60 Z"
+                                fill="url(#bottleGrad)" stroke="#ffffff" stroke-width="2.5" />
+                            <rect x="14" y="2" width="16" height="6" rx="2" fill="#007aff" />
+                            <circle cx="22" cy="80" r="7" fill="#ffffff" stroke="#007aff" stroke-width="3" />
+
+                            <defs>
+                                <linearGradient id="bottleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#1c1c1e" />
+                                    <stop offset="50%" stop-color="#3a3a3c" />
+                                    <stop offset="100%" stop-color="#1c1c1e" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- WHEEL CANVAS -->
+                    <canvas id="wheelCanvas" width="800" height="800"></canvas>
+                </div>
+
+                <!-- ACTION BUTTONS BELOW WHEEL -->
+                <div class="action-buttons-group">
+                    <button class="spin-btn" id="spinBtn">
+                        <span>ÇEVİR</span>
+                    </button>
+
+                    <div class="btn-row">
+                        <button class="secondary-action-btn" id="shuffleBtn">
+                            KARIŞTIR
+                        </button>
+                        <button class="secondary-action-btn" id="openPlayerModalBtn">
+                            OYUNCULARI DÜZENLE
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- RESULT POPUP MODAL -->
+    <div class="result-modal-overlay" id="resultModal" role="dialog" aria-modal="true">
+        <div class="result-card">
+            <span class="result-tag" id="resultTag">SEÇİLEN KİŞİ</span>
+            <div id="resultContentArea">
+                <h2 class="result-title" id="resultTitle">-</h2>
+            </div>
+            <button class="close-modal-btn" id="closeModalBtn">Kapat</button>
+        </div>
+    </div>
+
+    <!-- PLAYER EDIT & ADD MODAL OVERLAY -->
+    <div class="result-modal-overlay" id="playerModal" role="dialog" aria-modal="true">
+        <div class="result-card" style="gap:16px;">
+            <span class="result-tag">OYUNCULARI DÜZENLE / EKLE</span>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:-8px;">Her satıra bir isim yazın.</p>
+            <textarea class="name-textarea-modal" id="modalNameTextarea"
+                placeholder="Ahmet&#10;Ayşe&#10;Mehmet&#10;Zeynep" spellcheck="false"></textarea>
+
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+                <button class="secondary-btn danger-btn" id="modalClearAllBtn">Tümünü Temizle</button>
+                <button class="spin-btn" id="confirmPlayerModalBtn"
+                    style="width:auto; padding:0 28px; height:46px; font-size:1rem;">TAMAM</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST BANNER -->
+    <div class="toast-banner" id="toastBanner" role="alert"></div>
+
+    <script>
+        (function () {
+            const state = {
+                mode: 'wheel',
+                rawText: '',
+                participants: [],
+                recentWheelWinners: [],
+                recentBottlePairs: [],
+                isSpinning: false,
+                currentRotation: 0,
+                soundEnabled: true,
+                theme: 'auto'
+            };
+
+            const elements = {
+                segmentedControl: document.getElementById('segmentedControl'),
+                modeWheelBtn: document.getElementById('modeWheelBtn'),
+                modeBottleBtn: document.getElementById('modeBottleBtn'),
+                wheelCanvas: document.getElementById('wheelCanvas'),
+                wheelPointer: document.getElementById('wheelPointer'),
+                fixedBottleOverlay: document.getElementById('fixedBottleOverlay'),
+                spinBtn: document.getElementById('spinBtn'),
+                shuffleBtn: document.getElementById('shuffleBtn'),
+                openPlayerModalBtn: document.getElementById('openPlayerModalBtn'),
+                playerModal: document.getElementById('playerModal'),
+                modalNameTextarea: document.getElementById('modalNameTextarea'),
+                modalClearAllBtn: document.getElementById('modalClearAllBtn'),
+                confirmPlayerModalBtn: document.getElementById('confirmPlayerModalBtn'),
+                resultModal: document.getElementById('resultModal'),
+                resultTag: document.getElementById('resultTag'),
+                resultContentArea: document.getElementById('resultContentArea'),
+                closeModalBtn: document.getElementById('closeModalBtn'),
+                soundToggleBtn: document.getElementById('soundToggleBtn'),
+                soundIcon: document.getElementById('soundIcon'),
+                themeToggleBtn: document.getElementById('themeToggleBtn'),
+                toastBanner: document.getElementById('toastBanner'),
+                srAnnouncer: document.getElementById('srAnnouncer')
+            };
+
+            const ctx = elements.wheelCanvas.getContext('2d');
+            let audioCtx = null;
+
+            const DEFAULT_RAW_TEXT = "Ahmet\nAyşe\nMehmet\nZeynep";
+
+            /* PARTICIPANT PARSER & TRAILING WHITESPACE RULE */
+            function parseParticipants(text) {
+                if (typeof text !== 'string') return [];
+                const lines = text.split(/\r?\n/);
+                const list = [];
+
+                lines.forEach((line, index) => {
+                    if (!line || line.trim().length === 0) return;
+                    const hasTrailingSpace = (line !== line.trimEnd());
+                    const displayName = line.trim();
+
+                    list.push({
+                        id: `p_${index}_${line.length}`,
+                        rawName: line,
+                        displayName: displayName,
+                        selectable: !hasTrailingSpace
+                    });
+                });
+
+                return list;
+            }
+
+            /* COLOR GENERATOR */
+            function getSliceColor(index, total) {
+                if (total <= 0) return '#007aff';
+                const hue = Math.round((index * (360 / total)) % 360);
+                return `hsl(${hue}, 75%, 55%)`;
+            }
+
+            /* LOCAL STORAGE */
+            function saveState() {
+                try {
+                    localStorage.setItem('ataluck_rawText', state.rawText);
+                    localStorage.setItem('ataluck_theme', state.theme);
+                    localStorage.setItem('ataluck_sound', state.soundEnabled ? 'true' : 'false');
+                } catch (e) { }
+            }
+
+            function loadState() {
+                try {
+                    const savedText = localStorage.getItem('ataluck_rawText');
+                    state.rawText = (savedText !== null) ? savedText : DEFAULT_RAW_TEXT;
+
+                    const savedTheme = localStorage.getItem('ataluck_theme');
+                    if (savedTheme) state.theme = savedTheme;
+
+                    const savedSound = localStorage.getItem('ataluck_sound');
+                    if (savedSound !== null) state.soundEnabled = (savedSound === 'true');
+                } catch (e) {
+                    state.rawText = DEFAULT_RAW_TEXT;
+                }
+            }
+
+            /* AUDIO SYSTEM */
+            function initAudio() {
+                if (!audioCtx && typeof AudioContext !== 'undefined') {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            function playTickSound() {
+                if (!state.soundEnabled) return;
+                initAudio();
+                if (!audioCtx) return;
+
+                try {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.03);
+
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.03);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.03);
+                } catch (e) { }
+            }
+
+            function playWinSound() {
+                if (!state.soundEnabled) return;
+                initAudio();
+                if (!audioCtx) return;
+
+                try {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.value = freq;
+
+                        const start = audioCtx.currentTime + (idx * 0.07);
+                        gain.gain.setValueAtTime(0.18, start);
+                        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(start);
+                        osc.stop(start + 0.22);
+                    });
+                } catch (e) { }
+            }
+
+            function updateSoundIcon() {
+                if (state.soundEnabled) {
+                    elements.soundIcon.innerHTML = `
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    `;
+                    elements.soundToggleBtn.setAttribute('title', 'Sesi Kapat');
+                } else {
+                    elements.soundIcon.innerHTML = `
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    `;
+                    elements.soundToggleBtn.setAttribute('title', 'Sesi Aç');
+                }
+            }
+
+            /* SHUFFLE & SWAP PARTICIPANT POSITIONS */
+            function handleShuffleParticipants() {
+                if (state.isSpinning) return;
+
+                const lines = state.rawText.split(/\r?\n/).filter(l => l && l.trim().length > 0);
+                if (lines.length < 2) {
+                    showToast('Karıştırmak için en az 2 oyuncu olmalı.');
+                    return;
+                }
+
+                for (let i = lines.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [lines[i], lines[j]] = [lines[j], lines[i]];
+                }
+
+                state.rawText = lines.join('\n');
+                updateUI();
+
+                const quickRot = state.currentRotation + 360 + Math.floor(Math.random() * 180);
+                state.currentRotation = quickRot;
+                elements.wheelCanvas.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                elements.wheelCanvas.style.transform = `rotate(${quickRot}deg)`;
+                setTimeout(() => {
+                    elements.wheelCanvas.style.transition = 'none';
+                }, 400);
+
+                playTickSound();
+                showToast('Oyuncu konumları ve eşleşmeler karıştırıldı.');
+            }
+
+            /* CANVAS RENDER ENGINE:
+               1. Outside-to-Inside direction (Dış çemberden merkeze)
+               2. UNIFORM FONT SIZE: The font size is determined by the LONGEST name on the wheel, and ALL names use that EXACT SAME FONT SIZE!
+            */
+            function renderCanvas() {
+                const width = elements.wheelCanvas.width;
+                const height = elements.wheelCanvas.height;
+                const radius = (width / 2) - 16;
+                const centerX = width / 2;
+                const centerY = height / 2;
+
+                ctx.clearRect(0, 0, width, height);
+                const total = state.participants.length;
+
+                if (total === 0) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--bg-tertiary').trim() || '#e5e5ea';
+                    ctx.fill();
+                    ctx.lineWidth = 6;
+                    ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--border-color').trim() || 'rgba(0,0,0,0.1)';
+                    ctx.stroke();
+
+                    ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--text-secondary').trim() || '#6e6e73';
+                    ctx.font = '900 48px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('OYUNCU EKLENMEDİ', centerX, centerY);
+                    ctx.restore();
+                    return;
+                }
+
+                const sliceAngle = (Math.PI * 2) / total;
+
+                const innerR = radius * 0.16;
+                const outerR = radius * 0.94;
+                const availableRadialLength = outerR - innerR;
+
+                const midR = (innerR + outerR) / 2;
+                const maxArcWidthAtMid = Math.min(150, Math.floor(2 * midR * Math.sin(sliceAngle / 2) * 0.88));
+
+                // 1. Find the LONGEST name among all current participants
+                let longestText = '';
+                state.participants.forEach(p => {
+                    const t = p.displayName.toUpperCase();
+                    if (t.length > longestText.length) {
+                        longestText = t;
+                    }
+                });
+
+                if (longestText.length === 0) longestText = "OYUNCU";
+
+                // Minimum sizing length is 4 characters
+                let sizingText = longestText;
+                if (sizingText.length < 4) {
+                    sizingText = sizingText.padEnd(4, 'X');
+                }
+
+                // 2. Compute the UNIFORM font size for the longest name
+                let minFont = 16;
+                let maxFont = Math.max(16, maxArcWidthAtMid);
+                let uniformFont = minFont;
+
+                while (minFont <= maxFont) {
+                    const midFont = Math.floor((minFont + maxFont) / 2);
+                    ctx.font = `900 ${midFont}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Arial Black", sans-serif`;
+                    const w = ctx.measureText(sizingText).width;
+
+                    if (w <= availableRadialLength * 0.82) {
+                        uniformFont = midFont;
+                        minFont = midFont + 1;
+                    } else {
+                        maxFont = midFont - 1;
+                    }
+                }
+
+                // 3. Render ALL slices with the EXACT SAME uniformFont size!
+                ctx.save();
+                for (let i = 0; i < total; i++) {
+                    const startAngle = i * sliceAngle;
+                    const endAngle = startAngle + sliceAngle;
+                    const item = state.participants[i];
+                    const color = getSliceColor(i, total);
+
+                    ctx.beginPath();
+                    ctx.moveTo(centerX, centerY);
+                    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+                    ctx.closePath();
+                    ctx.fillStyle = color;
+                    ctx.fill();
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+                    ctx.stroke();
+
+                    // RENDER TEXT OUTSIDE-TO-INSIDE WITH UNIFORM FONT SIZE
+                    ctx.save();
+                    ctx.translate(centerX, centerY);
+
+                    const midAngle = startAngle + (sliceAngle / 2);
+                    ctx.rotate(midAngle + Math.PI);
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+
+                    let text = item.displayName.toUpperCase();
+
+                    // Set UNIFORM font size (derived from longest name)
+                    ctx.font = `900 ${uniformFont}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Arial Black", sans-serif`;
+
+                    const outerX = -(radius - 20);
+
+                    ctx.lineWidth = Math.max(4, Math.floor(uniformFont * 0.14));
+                    ctx.strokeStyle = 'rgba(0, 0, 0, 0.8)';
+                    ctx.strokeText(text, outerX, 0);
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText(text, outerX, 0);
+                    ctx.restore();
+                }
+                ctx.restore();
+
+                // OUTER RING
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+                ctx.lineWidth = 12;
+                ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+                ctx.stroke();
+                ctx.restore();
+
+                // CENTER CAP
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, 38, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            /* SPIN LOGIC ENGINE */
+            function handleSpin() {
+                if (state.isSpinning) return;
+
+                const selectableList = state.participants.filter(p => p.selectable);
+
+                if (state.mode === 'wheel') {
+                    if (selectableList.length < 1) {
+                        showToast('Seçilebilecek en az bir katılımcı gerekli.');
+                        return;
+                    }
+                    startWheelSpin(selectableList);
+                } else if (state.mode === 'bottle') {
+                    if (selectableList.length < 2) {
+                        showToast('Şişe Çevirmece için seçilebilecek en az iki katılımcı gerekli.');
+                        return;
+                    }
+                    startBottleSpin(selectableList);
+                }
+            }
+
+            /* WHEEL SPIN WITH NON-REPEATING ROTATION POOL */
+            function startWheelSpin(selectableList) {
+                state.isSpinning = true;
+                elements.spinBtn.disabled = true;
+
+                let candidates = selectableList.filter(p => !state.recentWheelWinners.includes(p.id));
+
+                if (candidates.length === 0) {
+                    state.recentWheelWinners = [];
+                    candidates = [...selectableList];
+                }
+
+                const winnerItem = candidates[Math.floor(Math.random() * candidates.length)];
+                state.recentWheelWinners.push(winnerItem.id);
+
+                const fullIndex = state.participants.findIndex(p => p.id === winnerItem.id);
+                const total = state.participants.length;
+                const sliceDeg = 360 / total;
+
+                const sliceCenterDeg = (fullIndex * sliceDeg) + (sliceDeg / 2);
+                const targetFinalAngle = (270 - sliceCenterDeg + 360) % 360;
+
+                const extraSpins = 5 + Math.floor(Math.random() * 3);
+                const targetRotation = (360 * extraSpins) + targetFinalAngle;
+
+                const duration = 4500;
+                const startRot = state.currentRotation % 360;
+                const totalDelta = targetRotation - startRot;
+
+                const startTime = performance.now();
+                let lastTickAngle = startRot;
+
+                function animate(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    const currentRot = startRot + (totalDelta * easeOut);
+
+                    elements.wheelCanvas.style.transform = `rotate(${currentRot}deg)`;
+
+                    if (Math.abs(currentRot - lastTickAngle) >= sliceDeg) {
+                        playTickSound();
+                        lastTickAngle = currentRot;
+                        elements.wheelPointer.classList.add('ticking');
+                        setTimeout(() => elements.wheelPointer.classList.remove('ticking'), 60);
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        state.currentRotation = currentRot;
+                        state.isSpinning = false;
+                        elements.spinBtn.disabled = false;
+
+                        showResultModal('SEÇİLEN KİŞİ', winnerItem.displayName);
+                        triggerConfetti();
+                        playWinSound();
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            /* BOTTLE SPIN WITH NON-REPEATING PAIRS LOGIC */
+            function startBottleSpin(selectableList) {
+                state.isSpinning = true;
+                elements.spinBtn.disabled = true;
+
+                const total = state.participants.length;
+                const sliceDeg = 360 / total;
+
+                const allValidPairs = [];
+
+                for (let h = 0; h < total; h++) {
+                    const headItem = state.participants[h];
+                    if (!headItem.selectable) continue;
+
+                    const headCenterAngle = (h * sliceDeg) + (sliceDeg / 2);
+                    const tailAngle = (headCenterAngle + 180) % 360;
+
+                    const tailIndex = Math.floor(tailAngle / sliceDeg) % total;
+                    const tailItem = state.participants[tailIndex];
+
+                    if (tailItem && tailItem.selectable && tailItem.id !== headItem.id) {
+                        allValidPairs.push({
+                            headItem,
+                            tailItem,
+                            headCenterAngle,
+                            signature: `${headItem.id}_${tailItem.id}`
+                        });
+                    }
+                }
+
+                if (allValidPairs.length === 0) {
+                    state.isSpinning = false;
+                    elements.spinBtn.disabled = false;
+                    showToast('Mevcut katılımcı dağılımıyla geçerli bir eşleşme oluşturulamıyor.');
+                    return;
+                }
+
+                let candidatePairs = allValidPairs.filter(p => !state.recentBottlePairs.includes(p.signature));
+                if (candidatePairs.length === 0) {
+                    state.recentBottlePairs = [];
+                    candidatePairs = [...allValidPairs];
+                }
+
+                const selectedPair = candidatePairs[Math.floor(Math.random() * candidatePairs.length)];
+                state.recentBottlePairs.push(selectedPair.signature);
+
+                const targetFinalAngle = (270 - selectedPair.headCenterAngle + 360) % 360;
+
+                const extraSpins = 5 + Math.floor(Math.random() * 3);
+                const targetRotation = (360 * extraSpins) + targetFinalAngle;
+
+                const duration = 4500;
+                const startRot = state.currentRotation % 360;
+                const totalDelta = targetRotation - startRot;
+
+                const startTime = performance.now();
+                let lastTickAngle = startRot;
+
+                function animate(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    const currentRot = startRot + (totalDelta * easeOut);
+
+                    elements.wheelCanvas.style.transform = `rotate(${currentRot}deg)`;
+
+                    if (Math.abs(currentRot - lastTickAngle) >= sliceDeg) {
+                        playTickSound();
+                        lastTickAngle = currentRot;
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        state.currentRotation = currentRot;
+                        state.isSpinning = false;
+                        elements.spinBtn.disabled = false;
+
+                        showBottleResultModal(selectedPair.tailItem.displayName, selectedPair.headItem.displayName);
+                        triggerConfetti();
+                        playWinSound();
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            /* UI UPDATES */
+            function updateUI() {
+                state.participants = parseParticipants(state.rawText);
+                state.recentWheelWinners = [];
+                state.recentBottlePairs = [];
+                renderCanvas();
+                saveState();
+            }
+
+            /* MODALS & TOAST */
+            function showResultModal(tagText, nameText) {
+                elements.resultTag.textContent = tagText;
+                elements.resultContentArea.innerHTML = '';
+
+                const title = document.createElement('h2');
+                title.className = 'result-title';
+                title.textContent = nameText;
+                elements.resultContentArea.appendChild(title);
+
+                elements.resultModal.classList.add('active');
+                announceSR(`Sonuç: ${nameText}`);
+            }
+
+            function showBottleResultModal(tailName, headName) {
+                elements.resultTag.textContent = 'EŞLEŞME';
+                elements.resultContentArea.innerHTML = '';
+
+                const container = document.createElement('div');
+                container.className = 'result-bottle-pair';
+
+                const tailSpan = document.createElement('div');
+                tailSpan.className = 'bottle-end-name';
+                tailSpan.textContent = tailName;
+                tailSpan.title = 'Şişenin Dibi';
+
+                const arrowSpan = document.createElement('div');
+                arrowSpan.className = 'bottle-arrow';
+                arrowSpan.textContent = '→';
+
+                const headSpan = document.createElement('div');
+                headSpan.className = 'bottle-end-name';
+                headSpan.textContent = headName;
+                headSpan.title = 'Şişenin Ağzı';
+
+                container.appendChild(tailSpan);
+                container.appendChild(arrowSpan);
+                container.appendChild(headSpan);
+
+                elements.resultContentArea.appendChild(container);
+                elements.resultModal.classList.add('active');
+                announceSR(`Eşleşme sonucu: ${tailName} ikilisi ${headName}`);
+            }
+
+            function closeModal() {
+                elements.resultModal.classList.remove('active');
+            }
+
+            function openPlayerModal() {
+                if (state.isSpinning) return;
+                elements.modalNameTextarea.value = state.rawText;
+                elements.playerModal.classList.add('active');
+                setTimeout(() => elements.modalNameTextarea.focus(), 100);
+            }
+
+            function closePlayerModal() {
+                elements.playerModal.classList.remove('active');
+            }
+
+            function handleConfirmPlayerModal() {
+                state.rawText = elements.modalNameTextarea.value;
+                updateUI();
+                closePlayerModal();
+                showToast('Oyuncu listesi güncellendi.');
+            }
+
+            function showToast(message) {
+                elements.toastBanner.textContent = message;
+                elements.toastBanner.classList.add('active');
+                setTimeout(() => {
+                    elements.toastBanner.classList.remove('active');
+                }, 3000);
+            }
+
+            function announceSR(msg) {
+                elements.srAnnouncer.textContent = msg;
+            }
+
+            /* CONFETTI */
+            function triggerConfetti() {
+                const c = document.getElementById('confettiCanvas');
+                const cCtx = c.getContext('2d');
+                c.width = window.innerWidth;
+                c.height = window.innerHeight;
+
+                const particles = [];
+                const colors = ['#007aff', '#ff3b30', '#34c759', '#ff9500', '#af52de', '#ffcc00'];
+
+                for (let i = 0; i < 70; i++) {
+                    particles.push({
+                        x: window.innerWidth / 2,
+                        y: window.innerHeight / 2,
+                        vx: (Math.random() - 0.5) * 16,
+                        vy: (Math.random() - 0.8) * 16,
+                        size: Math.random() * 8 + 4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: Math.random() * 0.02 + 0.015
+                    });
+                }
+
+                function updateConfetti() {
+                    cCtx.clearRect(0, 0, c.width, c.height);
+                    let alive = false;
+
+                    particles.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.4;
+                        p.alpha -= p.decay;
+
+                        if (p.alpha > 0) {
+                            alive = true;
+                            cCtx.save();
+                            cCtx.globalAlpha = p.alpha;
+                            cCtx.fillStyle = p.color;
+                            cCtx.beginPath();
+                            cCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                            cCtx.fill();
+                            cCtx.restore();
+                        }
+                    });
+
+                    if (alive) {
+                        requestAnimationFrame(updateConfetti);
+                    } else {
+                        cCtx.clearRect(0, 0, c.width, c.height);
+                    }
+                }
+
+                requestAnimationFrame(updateConfetti);
+            }
+
+            /* MODE & THEME SWITCHING */
+            function setMode(newMode) {
+                if (state.isSpinning) return;
+                state.mode = newMode;
+
+                if (newMode === 'wheel') {
+                    elements.segmentedControl.setAttribute('data-selected', 'wheel');
+                    elements.modeWheelBtn.classList.add('active');
+                    elements.modeWheelBtn.setAttribute('aria-selected', 'true');
+                    elements.modeBottleBtn.classList.remove('active');
+                    elements.modeBottleBtn.setAttribute('aria-selected', 'false');
+                    elements.wheelPointer.style.display = 'block';
+                    elements.fixedBottleOverlay.style.display = 'none';
+                } else {
+                    elements.segmentedControl.setAttribute('data-selected', 'bottle');
+                    elements.modeBottleBtn.classList.add('active');
+                    elements.modeBottleBtn.setAttribute('aria-selected', 'true');
+                    elements.modeWheelBtn.classList.remove('active');
+                    elements.modeWheelBtn.setAttribute('aria-selected', 'false');
+                    elements.wheelPointer.style.display = 'none';
+                    elements.fixedBottleOverlay.style.display = 'block';
+                }
+
+                state.currentRotation = 0;
+                elements.wheelCanvas.style.transform = 'rotate(0deg)';
+                renderCanvas();
+            }
+
+            function toggleTheme() {
+                if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    state.theme = 'light';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    state.theme = 'dark';
+                }
+                saveState();
+                renderCanvas();
+            }
+
+            function applySystemTheme() {
+                if (state.theme === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                } else if (state.theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+                }
+            }
+
+            /* EVENTS */
+            function initEvents() {
+                elements.spinBtn.addEventListener('click', handleSpin);
+
+                elements.shuffleBtn.addEventListener('click', handleShuffleParticipants);
+
+                elements.openPlayerModalBtn.addEventListener('click', openPlayerModal);
+                elements.confirmPlayerModalBtn.addEventListener('click', handleConfirmPlayerModal);
+                elements.modalClearAllBtn.addEventListener('click', () => {
+                    if (confirm('Tüm oyuncu listesini silmek istediğinize emin misiniz?')) {
+                        elements.modalNameTextarea.value = '';
+                    }
+                });
+
+                elements.modeWheelBtn.addEventListener('click', () => setMode('wheel'));
+                elements.modeBottleBtn.addEventListener('click', () => setMode('bottle'));
+
+                elements.closeModalBtn.addEventListener('click', closeModal);
+                elements.resultModal.addEventListener('click', (e) => {
+                    if (e.target === elements.resultModal) closeModal();
+                });
+                elements.playerModal.addEventListener('click', (e) => {
+                    if (e.target === elements.playerModal) closePlayerModal();
+                });
+
+                elements.themeToggleBtn.addEventListener('click', toggleTheme);
+
+                elements.soundToggleBtn.addEventListener('click', () => {
+                    state.soundEnabled = !state.soundEnabled;
+                    saveState();
+                    updateSoundIcon();
+                });
+
+                let resizeTimer;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        renderCanvas();
+                    }, 100);
+                });
+            }
+
+            function init() {
+                loadState();
+                applySystemTheme();
+                updateSoundIcon();
+                setMode('wheel');
+                initEvents();
+                updateUI();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+
+</html>
